@@ -1,0 +1,97 @@
+📄 Fraud Detection System Documentation
+1. 📌 Project Title
+
+Fraud Detection Using Machine Learning with Streamlit Interface
+
+2. 🎯 Objective
+
+The main objective of this project is to develop a machine learning-based system that can predict whether a financial transaction is fraudulent or not based on input features such as transaction type, amount, and account balances.
+
+3. 🧠 Technologies Used
+Programming Language: Python
+Libraries:
+pandas – Data handling
+joblib – Model loading
+streamlit – Web app interface
+Machine Learning Model: Pre-trained pipeline (fraud_detection_pipeline.pkl)
+4. ⚙️ System Architecture
+Flow:
+User enters transaction details
+Data is converted into a structured format (DataFrame)
+Pre-trained ML model processes input
+Prediction is generated
+Result is displayed on UI
+5. 🖥️ User Interface Description
+
+The application is built using Streamlit, which provides an interactive UI.
+
+Inputs:
+Transaction Type (Dropdown)
+Amount
+Old Balance (Sender)
+New Balance (Sender)
+Old Balance (Receiver)
+New Balance (Receiver)
+Output:
+Prediction (0 = Not Fraud, 1 = Fraud)
+Message:
+⚠️ Fraud Alert
+✅ Safe Transaction
+6. 📊 Features Used in Model
+Feature Name	Description
+type	Type of transaction (PAYMENT, TRANSFER, etc.)
+amount	Transaction amount
+oldbalanceOrg	Sender’s balance before transaction
+newbalanceOrig	Sender’s balance after transaction
+oldbalanceDest	Receiver’s balance before transaction
+newbalanceDest	Receiver’s balance after transaction
+7. 🔍 Working Explanation
+The model is loaded using joblib.load()
+User inputs are collected using Streamlit widgets
+Inputs are converted into a pandas DataFrame
+Model predicts:
+1 → Fraud
+0 → Not Fraud
+Output is displayed using:
+st.error() for fraud
+st.success() for safe transactions
+8. 🧾 Code Overview
+Model Loading
+model = joblib.load("fraud_detection_pipeline.pkl")
+Input Collection
+
+Streamlit components like:
+
+st.selectbox()
+st.number_input()
+Prediction
+prediction = model.predict(input_data)[0]
+Output Display
+if prediction == 1:
+    st.error("This Transaction can be Fraud")
+else:
+    st.success("This Transaction looks like it is not fraud")
+9. 🚀 How to Run the Project
+Install required libraries:
+pip install streamlit pandas joblib
+Run the app:
+streamlit run fraud_detection.py
+Open browser:
+http://localhost:8501
+10. ✅ Advantages
+Simple and interactive UI
+Fast prediction
+Helps detect fraudulent transactions in real-time
+Easy to deploy
+11. ⚠️ Limitations
+Depends on training data quality
+May give false positives/negatives
+Limited features (can be improved)
+12. 🔮 Future Scope
+Add more features (time, location, user behavior)
+Use deep learning models
+Deploy on cloud (AWS, Azure)
+Integrate with banking systems
+13. 📌 Conclusion
+
+This project demonstrates how machine learning can be effectively used to detect fraudulent financial transactions. With further improvements, it can be deployed as a real-world fraud prevention system.
